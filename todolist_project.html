@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do List</title>
+    <style>
+        .container {
+            width: 320px;
+            margin: 50px auto;
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+        h1 {
+            color: #333;
+        }
+        input {
+            width: 70%;
+            padding: 8px;
+            margin-right: 5px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        button {
+            padding: 8px 10px;
+            border: none;
+            border-radius: 5px;
+            background: #28a745;
+            color: white;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #218838;
+        }
+        ul {
+            list-style: none;
+            padding: 0;
+            margin-top: 15px;
+        }
+        li {
+            background: #fff;
+            padding: 8px;
+            margin: 5px 0;
+            border-radius: 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .del-btn {
+            background: red;
+            padding: 5px 8px;
+            border: none;
+            border-radius: 3px;
+            color: white;
+            cursor: pointer;
+        }
+        .del-btn:hover {
+            background: darkred;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>To-Do List</h1>
+        <input type="text" id="input" placeholder="Add new task">
+        <button id="add">Add</button>
+        <ul id="todoList"></ul>
+    </div>
+
+    <script>
+        const button = document.getElementById("add");
+        const input = document.getElementById("input");
+        const todoList = document.getElementById("todoList");
+
+
+        button.addEventListener("click", addtodo);
+        input.addEventListener("keypress", (e) => {
+            if (e.key === "Enter") addtodo();
+        });
+
+        function addtodo() {
+
+            let text = input.value.trim();
+            if (text === "") return;
+
+            // create list item
+            let li = document.createElement("li");
+
+            // task text
+            const span = document.createElement("span");
+            span.textContent = text;
+            li.appendChild(span);
+
+            // strike-through on single click
+            span.addEventListener("click", () => {
+                span.style.textDecoration = "line-through";
+            });
+
+            // delete button
+            const delBtn = document.createElement("button");
+            delBtn.textContent = "Delete";
+            delBtn.classList.add("del-btn");
+            li.appendChild(delBtn);
+
+            delBtn.addEventListener("click", () => {
+                li.remove();
+            });
+
+            todoList.appendChild(li);
+
+            input.value = "";
+        }
+    </script>
+</body>
+</html>
